@@ -91,7 +91,7 @@ const views = {
         <div class="options-grid">
             <button class="option-btn" onclick="selectPriority('dist')">📍 Closest Location</button>
             <button class="option-btn" onclick="selectPriority('cost')">💸 Lowest Price</button>
-            <button class="option-btn" onclick="selectPriority('any')" style="border-style: dashed; background: rgba(0,0,0,0.5);"> Don't Care </button>
+            <button class="option-btn" onclick="selectPriority('any')" > Don't Care </button>
         </div>
         <div style="text-align:center; margin-top:20px;">
             <button class="btn btn-skip" onclick="showAllLocations()" style="font-size:0.9rem; padding: 5px 15px;">Show all locations</button>
@@ -117,7 +117,7 @@ const views = {
         <p class="subtitle">Select a day, then tap requested start times.</p>
         <div class="days-grid">
             ${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d, i) => {
-        let disabled = isDayValid(i) ? '' : 'disabled style="opacity:0.3; pointer-events:none;"';
+        let disabled = isDayValid(i) ? '' : 'disabled';
         return `<button class="chip ${state.answers.day === i ? 'selected' : ''}" ${disabled} onclick="setDay(${i}, this)">${d}</button>`;
     }).join('')}
         </div>
@@ -139,7 +139,7 @@ const views = {
         </div>
         <div class="nav-buttons" style="justify-content:center; gap:10px;">
             <button class="btn btn-skip" onclick="prevStep()">← Back</button>
-            <button class="btn btn-skip" style="border: 1px dashed var(--neon-blue);" onclick="state.answers.duration = null; nextStep()">Unsure</button>
+            <button class="btn btn-skip" onclick="state.answers.duration = null; nextStep()">Unsure</button>
             <button class="btn btn-primary" onclick="nextStep()">Continue ➔</button>
         </div>
         <div style="text-align:center; margin-top:20px;">
@@ -284,7 +284,7 @@ function renderHours() {
     let validValues = values.filter(v => isHourValid(state.answers.day, v));
 
     for (let i = 0; i < values.length; i++) {
-        let disabled = isHourValid(state.answers.day, values[i]) ? '' : 'disabled style="opacity:0.3; pointer-events:none;"';
+        let disabled = isHourValid(state.answers.day, values[i]) ? '' : 'disabled';
         let sel = state.answers.hoursArr.includes(values[i]) ? 'selected' : '';
         html += `<button class="chip ${sel}" ${disabled} onclick="toggleHour(${values[i]})">${labels[i]}</button>`;
     }
